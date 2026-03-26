@@ -9,6 +9,7 @@ body {
 .container {
   display: flex;
   height: 100vh;
+  flex-direction: row;
 }
 
 /* SIDEBAR */
@@ -46,12 +47,13 @@ body {
   overflow-y: auto;
 }
 
-/* CARD REUT  */
+/* CARD */
 .card {
   background: white;
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
 }
 
 /* FORM */
@@ -95,6 +97,14 @@ th, td {
   color: red;
   font-weight: bold;
 }
+.medium-stock {
+  color: orange;
+  font-weight: bold;
+}
+.high-stock {
+  color: green;
+  font-weight: bold;
+}
 
 /* BARRAS */
 .bar-container {
@@ -107,4 +117,48 @@ th, td {
   height: 100%;
   background: #3b82f6;
   border-radius: 5px;
+}
+
+/* MEDIA QUERIES SIMPLIFICADOS */
+
+/* Tablets / laptops pequeñas */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar button {
+    flex: 1;
+    margin: 5px;
+    font-size: 14px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  .card {
+    padding: 15px;
+  }
+
+  th, td {
+    padding: 6px;
+    font-size: 12px;
+  }
+
+  input, select {
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  button {
+    padding: 8px;
+    font-size: 14px;
+  }
 }
